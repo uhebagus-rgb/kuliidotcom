@@ -10,10 +10,11 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <style>
         :root {
-            --orange: #e85d3a;
-            --orange-hover: #c94a2a;
-            --navy: #1e3a6f;
-            --navy-hover: #152b52;
+            --primary: #2E7D32;
+            --primary-hover: #1B5E20;
+            --secondary: #1B5E20;
+            --secondary-hover: #0D3B0F;
+            --accent: #4CAF50;
             --bg: #f9f9f9;
             --white: #ffffff;
             --text: #1e1e2a;
@@ -68,7 +69,7 @@
             align-items: center;
             justify-content: center;
             gap: 10px;
-            background: var(--orange);
+            background: var(--primary);
             color: #fff;
             font-weight: 600;
             font-size: 1.05rem;
@@ -77,13 +78,13 @@
             border: none;
             transition: background var(--transition), transform 0.15s ease, box-shadow var(--transition);
             cursor: pointer;
-            box-shadow: 0 6px 20px rgba(232, 93, 58, 0.35);
+            box-shadow: 0 6px 20px rgba(46, 125, 50, 0.35);
             white-space: nowrap;
         }
         .btn-primary:hover {
-            background: var(--orange-hover);
+            background: var(--primary-hover);
             transform: translateY(-2px);
-            box-shadow: 0 8px 28px rgba(232, 93, 58, 0.42);
+            box-shadow: 0 8px 28px rgba(46, 125, 50, 0.42);
         }
         .btn-primary:active {
             transform: translateY(0);
@@ -122,7 +123,7 @@
             align-items: center;
             justify-content: center;
             gap: 8px;
-            background: var(--navy);
+            background: var(--secondary);
             color: #fff;
             font-weight: 600;
             padding: 10px 24px;
@@ -134,7 +135,7 @@
             white-space: nowrap;
         }
         .btn-maps:hover {
-            background: var(--navy-hover);
+            background: var(--secondary-hover);
             transform: translateY(-1px);
         }
 
@@ -170,12 +171,12 @@
             gap: 8px;
             font-weight: 800;
             font-size: 1.6rem;
-            color: var(--navy);
+            color: var(--secondary);
             letter-spacing: -0.5px;
             z-index: 1001;
         }
         .logo i {
-            color: var(--orange);
+            color: var(--primary);
             font-size: 1.5rem;
             transition: transform 0.3s ease;
         }
@@ -183,7 +184,7 @@
             transform: rotate(15deg);
         }
         .logo span {
-            color: var(--orange);
+            color: var(--primary);
         }
         .nav-links {
             display: flex;
@@ -206,18 +207,18 @@
             left: 0;
             width: 0;
             height: 2px;
-            background: var(--orange);
+            background: var(--primary);
             border-radius: 2px;
             transition: width 0.3s ease;
         }
         .nav-links a:hover {
-            color: var(--orange);
+            color: var(--primary);
         }
         .nav-links a:hover::after {
             width: 100%;
         }
         .nav-links .btn-nav-cta {
-            background: var(--orange);
+            background: var(--primary);
             color: #fff !important;
             padding: 10px 22px;
             border-radius: 50px;
@@ -225,7 +226,7 @@
             transition: background var(--transition), transform 0.15s ease;
         }
         .nav-links .btn-nav-cta:hover {
-            background: var(--orange-hover);
+            background: var(--primary-hover);
             transform: translateY(-2px);
         }
         .nav-links .btn-nav-cta::after {
@@ -250,7 +251,7 @@
             display: block;
             width: 26px;
             height: 3px;
-            background: var(--navy);
+            background: var(--secondary);
             border-radius: 4px;
             transition: all 0.3s ease;
             transform-origin: center;
@@ -300,7 +301,7 @@
         }
         .hero-overlay .badge {
             display: inline-block;
-            background: rgba(232, 93, 58, 0.88);
+            background: rgba(46, 125, 50, 0.88);
             padding: 7px 20px;
             border-radius: 50px;
             font-size: 0.82rem;
@@ -320,12 +321,12 @@
             opacity: 0;
         }
         .hero-overlay h1 .highlight {
-            color: #f5a383;
+            color: #A5D6A7;
         }
         .hero-overlay .motto {
             font-size: clamp(1.2rem, 2.5vw, 1.8rem);
             font-weight: 600;
-            color: #f5e6d6;
+            color: #C8E6C9;
             margin-bottom: 6px;
             animation: fadeInUp 0.7s ease 0.2s forwards;
             opacity: 0;
@@ -359,11 +360,11 @@
         .section-title h2 {
             font-size: clamp(1.8rem, 4vw, 2.6rem);
             font-weight: 700;
-            color: var(--navy);
+            color: var(--secondary);
             letter-spacing: -0.5px;
         }
         .section-title h2 span {
-            color: var(--orange);
+            color: var(--primary);
         }
         .section-title p {
             color: #5a5a6e;
@@ -400,22 +401,22 @@
             justify-content: center;
             width: 70px;
             height: 70px;
-            background: rgba(232, 93, 58, 0.10);
+            background: rgba(46, 125, 50, 0.10);
             border-radius: 50%;
             margin-bottom: 18px;
             transition: background var(--transition);
         }
         .keunggulan-item:hover .icon-wrap {
-            background: rgba(232, 93, 58, 0.18);
+            background: rgba(46, 125, 50, 0.18);
         }
         .keunggulan-item .icon-wrap i {
             font-size: 2.2rem;
-            color: var(--orange);
+            color: var(--primary);
         }
         .keunggulan-item h3 {
             font-size: 1.25rem;
             font-weight: 700;
-            color: var(--navy);
+            color: var(--secondary);
             margin-bottom: 6px;
         }
         .keunggulan-item p {
@@ -449,13 +450,13 @@
         }
         .layanan-card .icon-lg {
             font-size: 2.8rem;
-            color: var(--orange);
+            color: var(--primary);
             margin-bottom: 14px;
         }
         .layanan-card h3 {
             font-size: 1.4rem;
             font-weight: 700;
-            color: var(--navy);
+            color: var(--secondary);
             margin-bottom: 8px;
         }
         .layanan-card p {
@@ -466,16 +467,16 @@
             text-align: center;
             margin-top: 32px;
             font-weight: 500;
-            color: var(--navy);
-            background: rgba(232, 93, 58, 0.07);
+            color: var(--secondary);
+            background: rgba(46, 125, 50, 0.07);
             padding: 14px 24px;
             border-radius: var(--radius-xl);
             display: inline-block;
             font-size: 0.95rem;
-            border: 1px dashed rgba(232, 93, 58, 0.25);
+            border: 1px dashed rgba(46, 125, 50, 0.25);
         }
         .layanan-gratis i {
-            color: var(--orange);
+            color: var(--primary);
             margin-right: 8px;
         }
 
@@ -502,12 +503,12 @@
             background: #f4f6fa;
             padding: 16px 22px;
             border-radius: var(--radius-sm);
-            border-left: 4px solid var(--orange);
+            border-left: 4px solid var(--primary);
             font-size: 0.95rem;
             color: var(--text);
         }
         .tentang-text .alamat-box i {
-            color: var(--orange);
+            color: var(--primary);
             margin-right: 10px;
         }
         .tentang-image {
@@ -597,7 +598,7 @@
         }
         .testimoni-card .name {
             font-weight: 600;
-            color: var(--navy);
+            color: var(--secondary);
             font-size: 0.9rem;
         }
         .testimoni-card .location {
@@ -638,14 +639,14 @@
             color: var(--text);
         }
         .lokasi-alamat p i {
-            color: var(--orange);
+            color: var(--primary);
             margin-right: 10px;
         }
 
         /* ----- CTA AKHIR ----- */
         .cta-akhir {
             padding: 70px 24px;
-            background: linear-gradient(135deg, #1e3a6f 0%, #1a3160 100%);
+            background: linear-gradient(135deg, #1B5E20 0%, #0D3B0F 100%);
             text-align: center;
             color: #fff;
         }
@@ -663,13 +664,13 @@
             margin-right: auto;
         }
         .cta-akhir .btn-primary {
-            background: var(--orange);
-            box-shadow: 0 6px 24px rgba(232, 93, 58, 0.45);
+            background: var(--primary);
+            box-shadow: 0 6px 24px rgba(46, 125, 50, 0.45);
             font-size: 1.1rem;
             padding: 16px 38px;
         }
         .cta-akhir .btn-primary:hover {
-            background: var(--orange-hover);
+            background: var(--primary-hover);
         }
 
         /* ----- FOOTER ----- */
@@ -692,7 +693,7 @@
             margin-bottom: 6px;
         }
         .footer-brand .logo i {
-            color: var(--orange);
+            color: var(--primary);
         }
         .footer-brand .motto-small {
             font-size: 0.9rem;
@@ -703,7 +704,7 @@
             font-size: 0.9rem;
         }
         .footer-contact i {
-            color: var(--orange);
+            color: var(--primary);
             width: 22px;
         }
         .footer-social {
@@ -724,7 +725,7 @@
             font-size: 1.1rem;
         }
         .footer-social a:hover {
-            background: var(--orange);
+            background: var(--primary);
             color: #fff;
             transform: translateY(-3px);
         }
@@ -1058,7 +1059,7 @@
                     <div class="alamat-box">
                         <i class="fas fa-map-marker-alt"></i> Perumahan Cikarang Utama Residence 2, Blok E4 No.4, Kabupaten Bekasi
                     </div>
-                    <p style="margin-top: 16px;"><i class="fas fa-phone" style="color:#e85d3a;margin-right:8px;"></i> <strong>0816 1758 7830</strong> – Efendi (Bulbul)</p>
+                    <p style="margin-top: 16px;"><i class="fas fa-phone" style="color:#2E7D32;margin-right:8px;"></i> <strong>0816 1758 7830</strong> – Efendi (Bulbul)</p>
                 </div>
                 <div class="tentang-image reveal">
                     <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600&q=80" alt="Interior rumah minimalis hasil kerja kulidotcom" loading="lazy" />
