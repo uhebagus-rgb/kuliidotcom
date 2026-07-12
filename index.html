@@ -9,37 +9,53 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,400;14..32,500;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
     <style>
-        /* ----- RESET & BASE ----- */
-        *,
-        *::before,
-        *::after {
+        :root {
+            --orange: #e85d3a;
+            --orange-hover: #c94a2a;
+            --navy: #1e3a6f;
+            --navy-hover: #152b52;
+            --bg: #f9f9f9;
+            --white: #ffffff;
+            --text: #1e1e2a;
+            --text-secondary: #4a4a5e;
+            --card-bg: #f8f8fc;
+            --border-light: #eeeef2;
+            --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.04);
+            --shadow-md: 0 8px 28px rgba(0, 0, 0, 0.07);
+            --shadow-lg: 0 12px 36px rgba(0, 0, 0, 0.10);
+            --radius-sm: 14px;
+            --radius-md: 20px;
+            --radius-lg: 24px;
+            --radius-xl: 60px;
+            --transition: 0.25s ease;
+        }
+
+        * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
         }
-
         html {
             scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
         }
-
         body {
             font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #f9f9f9;
-            color: #1e1e2a;
+            background: var(--bg);
+            color: var(--text);
             line-height: 1.6;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
         }
-
         a {
             text-decoration: none;
             color: inherit;
         }
-
         img {
             max-width: 100%;
             height: auto;
             display: block;
         }
-
         .container {
             max-width: 1160px;
             margin: 0 auto;
@@ -50,23 +66,27 @@
         .btn-primary {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 10px;
-            background: #e85d3a;
-            /* orange brick */
+            background: var(--orange);
             color: #fff;
             font-weight: 600;
             font-size: 1.05rem;
             padding: 14px 32px;
             border-radius: 50px;
             border: none;
-            transition: background 0.25s ease, transform 0.15s ease;
+            transition: background var(--transition), transform 0.15s ease, box-shadow var(--transition);
             cursor: pointer;
             box-shadow: 0 6px 20px rgba(232, 93, 58, 0.35);
+            white-space: nowrap;
         }
         .btn-primary:hover {
-            background: #cc4d2e;
+            background: var(--orange-hover);
             transform: translateY(-2px);
-            box-shadow: 0 8px 28px rgba(232, 93, 58, 0.40);
+            box-shadow: 0 8px 28px rgba(232, 93, 58, 0.42);
+        }
+        .btn-primary:active {
+            transform: translateY(0);
         }
         .btn-primary i {
             font-size: 1.2rem;
@@ -75,80 +95,67 @@
         .btn-outline {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
             background: transparent;
             color: #fff;
             font-weight: 600;
-            font-size: 1.0rem;
+            font-size: 1rem;
             padding: 12px 28px;
             border-radius: 50px;
             border: 2px solid rgba(255, 255, 255, 0.7);
-            transition: background 0.25s ease, border-color 0.25s ease;
+            transition: background var(--transition), border-color var(--transition), transform 0.15s ease;
             cursor: pointer;
+            white-space: nowrap;
         }
         .btn-outline:hover {
             background: rgba(255, 255, 255, 0.15);
             border-color: #fff;
-        }
-
-        .btn-secondary {
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            background: #1e3a6f;
-            /* navy */
-            color: #fff;
-            font-weight: 600;
-            font-size: 1.05rem;
-            padding: 14px 32px;
-            border-radius: 50px;
-            border: none;
-            transition: background 0.25s ease, transform 0.15s ease;
-            cursor: pointer;
-            box-shadow: 0 6px 20px rgba(30, 58, 111, 0.30);
-        }
-        .btn-secondary:hover {
-            background: #152b52;
             transform: translateY(-2px);
-            box-shadow: 0 8px 28px rgba(30, 58, 111, 0.35);
         }
-        .btn-secondary i {
-            font-size: 1.2rem;
+        .btn-outline:active {
+            transform: translateY(0);
         }
 
         .btn-maps {
             display: inline-flex;
             align-items: center;
+            justify-content: center;
             gap: 8px;
-            background: #1e3a6f;
+            background: var(--navy);
             color: #fff;
             font-weight: 600;
             padding: 10px 24px;
             border-radius: 50px;
             border: none;
             font-size: 0.95rem;
-            transition: background 0.25s ease;
+            transition: background var(--transition), transform 0.15s ease;
             cursor: pointer;
+            white-space: nowrap;
         }
         .btn-maps:hover {
-            background: #152b52;
+            background: var(--navy-hover);
+            transform: translateY(-1px);
         }
 
-        /* ----- HEADER / NAV ----- */
+        /* ----- HEADER ----- */
         header {
             position: fixed;
             top: 0;
             left: 0;
             width: 100%;
-            background: rgba(255, 255, 255, 0.92);
-            backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            box-shadow: 0 1px 12px rgba(0, 0, 0, 0.06);
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            box-shadow: 0 1px 12px rgba(0, 0, 0, 0.05);
             z-index: 1000;
             padding: 10px 0;
-            transition: background 0.3s ease;
+            transition: box-shadow 0.3s ease, background 0.3s ease;
         }
-
+        header.scrolled {
+            box-shadow: 0 2px 22px rgba(0, 0, 0, 0.10);
+            background: rgba(255, 255, 255, 0.97);
+        }
         .nav-container {
             display: flex;
             align-items: center;
@@ -157,24 +164,27 @@
             margin: 0 auto;
             padding: 0 24px;
         }
-
         .logo {
             display: flex;
             align-items: center;
             gap: 8px;
             font-weight: 800;
             font-size: 1.6rem;
-            color: #1e3a6f;
+            color: var(--navy);
             letter-spacing: -0.5px;
+            z-index: 1001;
         }
         .logo i {
-            color: #e85d3a;
+            color: var(--orange);
             font-size: 1.5rem;
+            transition: transform 0.3s ease;
+        }
+        .logo:hover i {
+            transform: rotate(15deg);
         }
         .logo span {
-            color: #e85d3a;
+            color: var(--orange);
         }
-
         .nav-links {
             display: flex;
             align-items: center;
@@ -187,24 +197,40 @@
             color: #2c2c3a;
             transition: color 0.2s ease;
             position: relative;
+            padding: 4px 0;
         }
         .nav-links a::after {
             content: '';
             position: absolute;
-            bottom: -4px;
+            bottom: -2px;
             left: 0;
             width: 0;
             height: 2px;
-            background: #e85d3a;
+            background: var(--orange);
+            border-radius: 2px;
             transition: width 0.3s ease;
         }
         .nav-links a:hover {
-            color: #e85d3a;
+            color: var(--orange);
         }
         .nav-links a:hover::after {
             width: 100%;
         }
-
+        .nav-links .btn-nav-cta {
+            background: var(--orange);
+            color: #fff !important;
+            padding: 10px 22px;
+            border-radius: 50px;
+            font-weight: 600;
+            transition: background var(--transition), transform 0.15s ease;
+        }
+        .nav-links .btn-nav-cta:hover {
+            background: var(--orange-hover);
+            transform: translateY(-2px);
+        }
+        .nav-links .btn-nav-cta::after {
+            display: none;
+        }
         .nav-hamburger {
             display: none;
             flex-direction: column;
@@ -212,20 +238,37 @@
             background: none;
             border: none;
             cursor: pointer;
-            padding: 4px;
+            padding: 8px;
+            z-index: 1001;
+            border-radius: 8px;
+            transition: background 0.2s ease;
+        }
+        .nav-hamburger:hover {
+            background: rgba(0, 0, 0, 0.04);
         }
         .nav-hamburger span {
             display: block;
             width: 26px;
             height: 3px;
-            background: #1e3a6f;
+            background: var(--navy);
             border-radius: 4px;
             transition: all 0.3s ease;
+            transform-origin: center;
+        }
+        .nav-hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .nav-hamburger.active span:nth-child(2) {
+            opacity: 0;
+            transform: scaleX(0);
+        }
+        .nav-hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
         }
 
         /* ----- HERO ----- */
         .hero {
-            margin-top: 70px;
+            margin-top: 66px;
             position: relative;
             min-height: 100vh;
             display: flex;
@@ -233,17 +276,20 @@
             justify-content: center;
             text-align: center;
             background: #1e1e2a;
-            /* fallback */;
+            overflow: hidden;
         }
-
         .hero-image {
             position: absolute;
             inset: 0;
-            background: url('https://placehold.co/1200x800/1a1a2e/FFFFFF?text=Renovasi+Rumah+Amanah') center center / cover no-repeat;
-            filter: brightness(0.45) saturate(1.1);
+            background: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80') center center / cover no-repeat;
+            filter: brightness(0.42) saturate(1.05);
             z-index: 0;
+            animation: heroZoom 20s ease-in-out infinite alternate;
         }
-
+        @keyframes heroZoom {
+            0% { transform: scale(1); }
+            100% { transform: scale(1.08); }
+        }
         .hero-overlay {
             position: relative;
             z-index: 1;
@@ -252,49 +298,57 @@
             width: 100%;
             color: #fff;
         }
-
         .hero-overlay .badge {
             display: inline-block;
-            background: rgba(232, 93, 58, 0.85);
-            padding: 6px 18px;
+            background: rgba(232, 93, 58, 0.88);
+            padding: 7px 20px;
             border-radius: 50px;
-            font-size: 0.8rem;
+            font-size: 0.82rem;
             font-weight: 600;
             letter-spacing: 1px;
             text-transform: uppercase;
             margin-bottom: 20px;
+            animation: fadeInUp 0.7s ease forwards;
         }
-
         .hero-overlay h1 {
             font-size: clamp(2.6rem, 8vw, 4.8rem);
             font-weight: 800;
             letter-spacing: -1px;
-            line-height: 1.1;
+            line-height: 1.08;
             margin-bottom: 8px;
+            animation: fadeInUp 0.7s ease 0.1s forwards;
+            opacity: 0;
         }
         .hero-overlay h1 .highlight {
             color: #f5a383;
         }
-
         .hero-overlay .motto {
             font-size: clamp(1.2rem, 2.5vw, 1.8rem);
             font-weight: 600;
             color: #f5e6d6;
             margin-bottom: 6px;
+            animation: fadeInUp 0.7s ease 0.2s forwards;
+            opacity: 0;
         }
-
         .hero-overlay .sub-tagline {
             font-size: clamp(0.95rem, 1.5vw, 1.15rem);
             color: rgba(255, 255, 255, 0.8);
             margin-bottom: 32px;
             font-weight: 400;
+            animation: fadeInUp 0.7s ease 0.3s forwards;
+            opacity: 0;
         }
-
         .hero-buttons {
             display: flex;
             flex-wrap: wrap;
             justify-content: center;
             gap: 16px;
+            animation: fadeInUp 0.7s ease 0.4s forwards;
+            opacity: 0;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(24px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         /* ----- SECTION TITLES ----- */
@@ -305,11 +359,11 @@
         .section-title h2 {
             font-size: clamp(1.8rem, 4vw, 2.6rem);
             font-weight: 700;
-            color: #1e3a6f;
+            color: var(--navy);
             letter-spacing: -0.5px;
         }
         .section-title h2 span {
-            color: #e85d3a;
+            color: var(--orange);
         }
         .section-title p {
             color: #5a5a6e;
@@ -320,7 +374,7 @@
         /* ----- KEUNGGULAN ----- */
         .keunggulan {
             padding: 80px 0 60px;
-            background: #ffffff;
+            background: var(--white);
         }
         .keunggulan-grid {
             display: grid;
@@ -329,14 +383,16 @@
         }
         .keunggulan-item {
             text-align: center;
-            padding: 32px 20px;
-            background: #f8f8fc;
-            border-radius: 20px;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            padding: 36px 24px;
+            background: var(--card-bg);
+            border-radius: var(--radius-md);
+            transition: transform var(--transition), box-shadow var(--transition);
+            border: 1px solid transparent;
         }
         .keunggulan-item:hover {
             transform: translateY(-6px);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
+            box-shadow: var(--shadow-md);
+            border-color: #e8e8f0;
         }
         .keunggulan-item .icon-wrap {
             display: inline-flex;
@@ -344,22 +400,26 @@
             justify-content: center;
             width: 70px;
             height: 70px;
-            background: rgba(232, 93, 58, 0.12);
+            background: rgba(232, 93, 58, 0.10);
             border-radius: 50%;
             margin-bottom: 18px;
+            transition: background var(--transition);
+        }
+        .keunggulan-item:hover .icon-wrap {
+            background: rgba(232, 93, 58, 0.18);
         }
         .keunggulan-item .icon-wrap i {
             font-size: 2.2rem;
-            color: #e85d3a;
+            color: var(--orange);
         }
         .keunggulan-item h3 {
             font-size: 1.25rem;
             font-weight: 700;
-            color: #1e3a6f;
+            color: var(--navy);
             margin-bottom: 6px;
         }
         .keunggulan-item p {
-            color: #4a4a5e;
+            color: var(--text-secondary);
             font-size: 0.95rem;
             max-width: 260px;
             margin: 0 auto;
@@ -377,54 +437,52 @@
         }
         .layanan-card {
             background: #fff;
-            border-radius: 24px;
+            border-radius: var(--radius-lg);
             padding: 36px 28px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.04);
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition), box-shadow var(--transition);
             border: 1px solid #f0f0f4;
         }
         .layanan-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.07);
+            box-shadow: var(--shadow-md);
         }
         .layanan-card .icon-lg {
             font-size: 2.8rem;
-            color: #e85d3a;
+            color: var(--orange);
             margin-bottom: 14px;
         }
         .layanan-card h3 {
             font-size: 1.4rem;
             font-weight: 700;
-            color: #1e3a6f;
+            color: var(--navy);
             margin-bottom: 8px;
         }
         .layanan-card p {
-            color: #4a4a5e;
+            color: var(--text-secondary);
             font-size: 0.95rem;
         }
         .layanan-gratis {
             text-align: center;
             margin-top: 32px;
             font-weight: 500;
-            color: #1e3a6f;
-            background: rgba(232, 93, 58, 0.08);
-            padding: 14px 20px;
-            border-radius: 60px;
+            color: var(--navy);
+            background: rgba(232, 93, 58, 0.07);
+            padding: 14px 24px;
+            border-radius: var(--radius-xl);
             display: inline-block;
-            margin-left: auto;
-            margin-right: auto;
-            width: auto;
             font-size: 0.95rem;
+            border: 1px dashed rgba(232, 93, 58, 0.25);
         }
         .layanan-gratis i {
-            color: #e85d3a;
+            color: var(--orange);
             margin-right: 8px;
         }
 
         /* ----- TENTANG ----- */
         .tentang {
             padding: 70px 0 60px;
-            background: #ffffff;
+            background: var(--white);
         }
         .tentang-wrap {
             display: flex;
@@ -443,26 +501,31 @@
         .tentang-text .alamat-box {
             background: #f4f6fa;
             padding: 16px 22px;
-            border-radius: 14px;
-            border-left: 4px solid #e85d3a;
+            border-radius: var(--radius-sm);
+            border-left: 4px solid var(--orange);
             font-size: 0.95rem;
-            color: #1e1e2a;
+            color: var(--text);
         }
         .tentang-text .alamat-box i {
-            color: #e85d3a;
+            color: var(--orange);
             margin-right: 10px;
         }
         .tentang-image {
-            flex: 0 0 300px;
-            border-radius: 24px;
+            flex: 0 0 320px;
+            border-radius: var(--radius-lg);
             overflow: hidden;
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+            box-shadow: var(--shadow-md);
+            aspect-ratio: 4/3;
+            max-width: 100%;
         }
         .tentang-image img {
             width: 100%;
-            height: 220px;
+            height: 100%;
             object-fit: cover;
-            background: #d0d4dd;
+            transition: transform 0.4s ease;
+        }
+        .tentang-image:hover img {
+            transform: scale(1.04);
         }
 
         /* ----- PORTOFOLIO ----- */
@@ -473,30 +536,35 @@
         .portfolio-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-            gap: 20px;
+            gap: 18px;
         }
         .portfolio-item {
             border-radius: 18px;
             overflow: hidden;
             background: #fff;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
-            transition: transform 0.25s ease;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition), box-shadow var(--transition);
             aspect-ratio: 4/3;
+            cursor: pointer;
         }
         .portfolio-item:hover {
-            transform: scale(1.02);
+            transform: scale(1.03);
+            box-shadow: var(--shadow-lg);
         }
         .portfolio-item img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            background: #d0d4dd;
+            transition: transform 0.4s ease;
+        }
+        .portfolio-item:hover img {
+            transform: scale(1.06);
         }
 
         /* ----- TESTIMONI ----- */
         .testimoni {
             padding: 70px 0 60px;
-            background: #ffffff;
+            background: var(--white);
         }
         .testimoni-grid {
             display: grid;
@@ -504,10 +572,15 @@
             gap: 28px;
         }
         .testimoni-card {
-            background: #f8f8fc;
+            background: var(--card-bg);
             padding: 28px 24px;
-            border-radius: 20px;
-            border: 1px solid #eeeef2;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-light);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+        .testimoni-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
         }
         .testimoni-card .stars {
             color: #f5b342;
@@ -520,10 +593,11 @@
             color: #2c2c3e;
             font-size: 0.98rem;
             margin-bottom: 10px;
+            line-height: 1.5;
         }
         .testimoni-card .name {
             font-weight: 600;
-            color: #1e3a6f;
+            color: var(--navy);
             font-size: 0.9rem;
         }
         .testimoni-card .location {
@@ -537,9 +611,9 @@
             background: #f4f6fa;
         }
         .lokasi-map {
-            border-radius: 24px;
+            border-radius: var(--radius-lg);
             overflow: hidden;
-            box-shadow: 0 8px 28px rgba(0, 0, 0, 0.06);
+            box-shadow: var(--shadow-md);
             margin-bottom: 20px;
         }
         .lokasi-map iframe {
@@ -561,17 +635,17 @@
         }
         .lokasi-alamat p {
             font-size: 0.98rem;
-            color: #1e1e2a;
+            color: var(--text);
         }
         .lokasi-alamat p i {
-            color: #e85d3a;
+            color: var(--orange);
             margin-right: 10px;
         }
 
         /* ----- CTA AKHIR ----- */
         .cta-akhir {
             padding: 70px 24px;
-            background: #1e3a6f;
+            background: linear-gradient(135deg, #1e3a6f 0%, #1a3160 100%);
             text-align: center;
             color: #fff;
         }
@@ -589,13 +663,13 @@
             margin-right: auto;
         }
         .cta-akhir .btn-primary {
-            background: #e85d3a;
+            background: var(--orange);
             box-shadow: 0 6px 24px rgba(232, 93, 58, 0.45);
             font-size: 1.1rem;
             padding: 16px 38px;
         }
         .cta-akhir .btn-primary:hover {
-            background: #cc4d2e;
+            background: var(--orange-hover);
         }
 
         /* ----- FOOTER ----- */
@@ -618,7 +692,7 @@
             margin-bottom: 6px;
         }
         .footer-brand .logo i {
-            color: #e85d3a;
+            color: var(--orange);
         }
         .footer-brand .motto-small {
             font-size: 0.9rem;
@@ -629,12 +703,13 @@
             font-size: 0.9rem;
         }
         .footer-contact i {
-            color: #e85d3a;
+            color: var(--orange);
             width: 22px;
         }
         .footer-social {
             display: flex;
-            gap: 14px;
+            gap: 12px;
+            flex-wrap: wrap;
         }
         .footer-social a {
             display: inline-flex;
@@ -645,12 +720,13 @@
             border-radius: 50%;
             background: rgba(255, 255, 255, 0.06);
             color: #c8c8d8;
-            transition: background 0.2s ease, color 0.2s ease;
+            transition: background 0.2s ease, color 0.2s ease, transform 0.2s ease;
             font-size: 1.1rem;
         }
         .footer-social a:hover {
-            background: #e85d3a;
+            background: var(--orange);
             color: #fff;
+            transform: translateY(-3px);
         }
         .footer-bottom {
             border-top: 1px solid rgba(255, 255, 255, 0.06);
@@ -664,22 +740,35 @@
             margin-right: auto;
         }
 
+        /* ----- SCROLL REVEAL ----- */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.7s ease, transform 0.7s ease;
+        }
+        .reveal.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
         /* ----- RESPONSIVE ----- */
-        @media (max-width: 820px) {
+        @media (max-width: 900px) {
             .nav-links {
                 position: fixed;
-                top: 68px;
+                top: 62px;
                 left: 0;
                 width: 100%;
                 background: rgba(255, 255, 255, 0.98);
-                backdrop-filter: blur(10px);
+                backdrop-filter: blur(14px);
+                -webkit-backdrop-filter: blur(14px);
                 flex-direction: column;
-                padding: 24px 0 32px;
-                gap: 18px;
-                box-shadow: 0 12px 32px rgba(0, 0, 0, 0.06);
-                transform: translateY(-120%);
-                transition: transform 0.35s ease;
+                padding: 28px 0 36px;
+                gap: 20px;
+                box-shadow: 0 12px 36px rgba(0, 0, 0, 0.08);
+                transform: translateY(-130%);
+                transition: transform 0.35s cubic-bezier(0.22, 0.61, 0.36, 1);
                 border-bottom: 2px solid #f0f0f4;
+                z-index: 999;
             }
             .nav-links.open {
                 transform: translateY(0);
@@ -687,63 +776,40 @@
             .nav-hamburger {
                 display: flex;
             }
-            .nav-hamburger.active span:nth-child(1) {
-                transform: rotate(45deg) translate(6px, 6px);
+            .hero {
+                margin-top: 62px;
+                min-height: 90vh;
             }
-            .nav-hamburger.active span:nth-child(2) {
-                opacity: 0;
-            }
-            .nav-hamburger.active span:nth-child(3) {
-                transform: rotate(-45deg) translate(6px, -6px);
-            }
-
             .hero-buttons .btn-primary,
             .hero-buttons .btn-outline {
                 font-size: 0.9rem;
                 padding: 12px 24px;
+                width: 100%;
+                max-width: 320px;
+                justify-content: center;
+            }
+            .hero-buttons {
+                flex-direction: column;
+                align-items: center;
             }
             .tentang-image {
                 flex: 0 0 100%;
+                aspect-ratio: 16/10;
             }
             .tentang-image img {
-                height: 180px;
+                height: 100%;
             }
             .lokasi-alamat {
                 flex-direction: column;
                 text-align: center;
+                gap: 12px;
             }
-        }
-
-        @media (max-width: 480px) {
-            .hero-overlay h1 {
-                font-size: 2.2rem;
-            }
-            .hero-overlay .motto {
-                font-size: 1.0rem;
-            }
-            .keunggulan-grid {
-                grid-template-columns: 1fr;
-            }
-            .layanan-grid {
-                grid-template-columns: 1fr;
+            .lokasi-map iframe {
+                height: 280px;
             }
             .portfolio-grid {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .testimoni-grid {
-                grid-template-columns: 1fr;
-            }
-            .container {
-                padding: 0 16px;
-            }
-            .btn-primary,
-            .btn-secondary {
-                font-size: 0.9rem;
-                padding: 12px 22px;
-            }
-            .cta-akhir .btn-primary {
-                font-size: 0.95rem;
-                padding: 14px 28px;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 12px;
             }
             .footer-wrap {
                 flex-direction: column;
@@ -755,59 +821,172 @@
             }
         }
 
-        /* ----- UTILITY ----- */
-        .text-center {
-            text-align: center;
+        @media (max-width: 600px) {
+            .container {
+                padding: 0 14px;
+            }
+            .hero-overlay h1 {
+                font-size: 2rem;
+            }
+            .hero-overlay .motto {
+                font-size: 0.95rem;
+            }
+            .hero-overlay .sub-tagline {
+                font-size: 0.85rem;
+            }
+            .hero-overlay .badge {
+                font-size: 0.7rem;
+                padding: 5px 14px;
+            }
+            .keunggulan-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .layanan-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+            .portfolio-item {
+                border-radius: 14px;
+                aspect-ratio: 1/1;
+            }
+            .testimoni-grid {
+                grid-template-columns: 1fr;
+                gap: 20px;
+            }
+            .btn-primary,
+            .btn-secondary {
+                font-size: 0.88rem;
+                padding: 12px 20px;
+                width: 100%;
+                max-width: 300px;
+                justify-content: center;
+            }
+            .cta-akhir .btn-primary {
+                font-size: 0.92rem;
+                padding: 14px 24px;
+                max-width: 300px;
+                width: 100%;
+            }
+            .footer-wrap {
+                flex-direction: column;
+                text-align: center;
+                align-items: center;
+                gap: 20px;
+            }
+            .footer-social {
+                justify-content: center;
+            }
+            .lokasi-map iframe {
+                height: 220px;
+            }
+            .tentang-image {
+                aspect-ratio: 4/3;
+            }
+            .section-title h2 {
+                font-size: 1.5rem;
+            }
+            .section-title p {
+                font-size: 0.9rem;
+            }
+            .layanan-card {
+                padding: 24px 18px;
+            }
+            .keunggulan-item {
+                padding: 24px 16px;
+            }
+            header {
+                padding: 8px 0;
+            }
+            .logo {
+                font-size: 1.3rem;
+            }
+            .logo i {
+                font-size: 1.2rem;
+            }
+            .nav-container {
+                padding: 0 14px;
+            }
+            .hero {
+                margin-top: 54px;
+                min-height: 85vh;
+            }
+            .hero-overlay {
+                padding: 40px 16px;
+            }
+            .cta-akhir {
+                padding: 50px 16px;
+            }
+            .cta-akhir h2 {
+                font-size: 1.5rem;
+            }
+            .cta-akhir p {
+                font-size: 0.9rem;
+            }
         }
-        .mt-8 {
-            margin-top: 8px;
-        }
-        .mt-12 {
-            margin-top: 12px;
-        }
-        .mt-20 {
-            margin-top: 20px;
-        }
-        .flex-center {
-            display: flex;
-            justify-content: center;
+
+        @media (max-width: 380px) {
+            .hero-overlay h1 {
+                font-size: 1.7rem;
+            }
+            .hero-overlay .motto {
+                font-size: 0.85rem;
+            }
+            .portfolio-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            .portfolio-item {
+                border-radius: 10px;
+            }
+            .btn-primary,
+            .btn-secondary,
+            .btn-outline {
+                font-size: 0.82rem;
+                padding: 10px 18px;
+            }
+            .logo {
+                font-size: 1.15rem;
+            }
+            .logo i {
+                font-size: 1.1rem;
+            }
         }
     </style>
 </head>
 <body>
-
-    <!-- ===== HEADER ===== -->
     <header id="header">
         <div class="nav-container">
-            <a href="#" class="logo">
-                <i class="fas fa-hammer"></i>
-                kuli<span>dot</span>com
+            <a href="#hero" class="logo" aria-label="kulidotcom home">
+                <i class="fas fa-hammer"></i> kuli<span>dot</span>com
             </a>
-            <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation">
-                <span></span>
-                <span></span>
-                <span></span>
+            <button class="nav-hamburger" id="hamburger" aria-label="Toggle navigation" aria-expanded="false">
+                <span></span><span></span><span></span>
             </button>
             <ul class="nav-links" id="navLinks">
                 <li><a href="#hero">Beranda</a></li>
                 <li><a href="#tentang">Tentang</a></li>
                 <li><a href="#layanan">Layanan</a></li>
-                <li><a href="#kontak">Kontak</a></li>
+                <li><a href="#portofolio">Portofolio</a></li>
+                <li><a href="#kontak" class="btn-nav-cta">Konsultasi Gratis</a></li>
             </ul>
         </div>
     </header>
 
-    <!-- ===== HERO ===== -->
     <section class="hero" id="hero">
-        <div class="hero-image" style="background-image: url('https://placehold.co/1200x800/1a1a2e/FFFFFF?text=Renovasi+Rumah+Amanah');"></div>
+        <div class="hero-image" style="background-image: url('https://images.unsplash.com/photo-1600585154340-be6161a56a0c?w=1200&q=80');"></div>
         <div class="hero-overlay">
             <div class="badge">✨ Jasa Renovasi &amp; Bangun Baru</div>
             <h1>kuli<span class="highlight">dot</span>com</h1>
             <p class="motto">Amanah, Jelas, dan Terpercaya</p>
             <p class="sub-tagline">Wujudkan Rumah Impianmu Tanpa Was‑was</p>
             <div class="hero-buttons">
-                <a href="https://wa.me/6281617587830" target="_blank" rel="noopener" class="btn-primary">
-                    <i class="fab fa-whatsapp"></i> Hubungi via WhatsApp Sekarang
+                <a href="https://wa.me/6281617587830" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                    <i class="fab fa-whatsapp"></i> Hubungi via WhatsApp
                 </a>
                 <a href="#lokasi" class="btn-outline">
                     <i class="fas fa-map-pin"></i> Lihat Lokasi Kami
@@ -816,121 +995,114 @@
         </div>
     </section>
 
-    <!-- ===== KEUNGGULAN ===== -->
     <section class="keunggulan" id="keunggulan">
         <div class="container">
-            <div class="section-title">
+            <div class="section-title reveal">
                 <h2>Kenapa Memilih <span>kulidotcom</span>?</h2>
                 <p>Kami hadir dengan komitmen penuh untuk rumah impian Anda</p>
             </div>
             <div class="keunggulan-grid">
-                <div class="keunggulan-item">
+                <div class="keunggulan-item reveal">
                     <div class="icon-wrap"><i class="fas fa-check-circle"></i></div>
                     <h3>Amanah</h3>
                     <p>Progres transparan, laporan harian, tanpa markup tersembunyi.</p>
                 </div>
-                <div class="keunggulan-item">
+                <div class="keunggulan-item reveal">
                     <div class="icon-wrap"><i class="fas fa-file-alt"></i></div>
                     <h3>Jelas</h3>
                     <p>RAB detail, kontrak tertulis, material sesuai spesifikasi.</p>
                 </div>
-                <div class="keunggulan-item">
+                <div class="keunggulan-item reveal">
                     <div class="icon-wrap"><i class="fas fa-shield-alt"></i></div>
                     <h3>Terpercaya</h3>
-                    <p>Tim berpengalaman, sudah banyak proyek di Cikarang, testimoni nyata.</p>
+                    <p>Tim berpengalaman, banyak proyek di Cikarang, testimoni nyata.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== LAYANAN ===== -->
     <section class="layanan" id="layanan">
         <div class="container">
-            <div class="section-title">
+            <div class="section-title reveal">
                 <h2>Layanan <span>Kami</span></h2>
                 <p>Solusi lengkap untuk rumah dan bangunan Anda</p>
             </div>
             <div class="layanan-grid">
-                <div class="layanan-card">
+                <div class="layanan-card reveal">
                     <div class="icon-lg"><i class="fas fa-home"></i></div>
                     <h3>Renovasi Rumah</h3>
                     <p>Perbaikan, perluasan, peremajaan interior/eksterior, atap, kamar mandi, dan lainnya.</p>
                 </div>
-                <div class="layanan-card">
+                <div class="layanan-card reveal">
                     <div class="icon-lg"><i class="fas fa-building"></i></div>
                     <h3>Bangun Baru</h3>
-                    <p>Desain &amp; konstruksi rumah 1–2 lantai, ruko, kantor dengan kualitas terjamin.</p>
+                    <p>Desain & konstruksi rumah 1–2 lantai, ruko, kantor dengan kualitas terjamin.</p>
                 </div>
             </div>
-            <div class="flex-center">
+            <div class="flex-center reveal" style="display: flex; justify-content: center;">
                 <div class="layanan-gratis">
-                    <i class="fas fa-gift"></i> Gratis konsultasi &amp; survey lokasi di area Cikarang dan Bekasi.
+                    <i class="fas fa-gift"></i> Gratis konsultasi & survey lokasi di area Cikarang dan Bekasi.
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== TENTANG ===== -->
     <section class="tentang" id="tentang">
         <div class="container">
-            <div class="section-title">
+            <div class="section-title reveal">
                 <h2>Tentang <span>kulidotcom</span></h2>
             </div>
             <div class="tentang-wrap">
-                <div class="tentang-text">
+                <div class="tentang-text reveal">
                     <p><strong>kulidotcom</strong> adalah penyedia jasa renovasi dan bangun baru yang berkomitmen memberikan hasil kerja <strong>amanah, jelas, dan terpercaya</strong>. Dipimpin oleh <strong>Efendi (Bulbul)</strong>, kami melayani wilayah Cikarang dan sekitarnya dengan pendekatan personal, harga bersahabat, dan kualitas terjamin.</p>
                     <div class="alamat-box">
-                        <i class="fas fa-map-marker-alt"></i>
-                        Perumahan Cikarang Utama Residence 2, Blok E4 No.4, Kabupaten Bekasi
+                        <i class="fas fa-map-marker-alt"></i> Perumahan Cikarang Utama Residence 2, Blok E4 No.4, Kabupaten Bekasi
                     </div>
                     <p style="margin-top: 16px;"><i class="fas fa-phone" style="color:#e85d3a;margin-right:8px;"></i> <strong>0816 1758 7830</strong> – Efendi (Bulbul)</p>
                 </div>
-                <div class="tentang-image">
-                    <img src="https://placehold.co/600x400/1e3a6f/FFFFFF?text=Tim+kulidotcom" alt="Tim kulidotcom" />
+                <div class="tentang-image reveal">
+                    <img src="https://images.unsplash.com/photo-1600047509807-ba8f99d2cdde?w=600&q=80" alt="Interior rumah minimalis hasil kerja kulidotcom" loading="lazy" />
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- ===== PORTOFOLIO ===== -->
     <section class="portofolio" id="portofolio">
         <div class="container">
-            <div class="section-title">
+            <div class="section-title reveal">
                 <h2>Portofolio <span>Kami</span></h2>
-                <p>Beberapa hasil renovasi &amp; bangunan baru yang telah kami kerjakan</p>
+                <p>Beberapa hasil renovasi & bangunan baru yang telah kami kerjakan</p>
             </div>
             <div class="portfolio-grid">
-                <div class="portfolio-item"><img src="https://placehold.co/600x400/2d2d3a/FFFFFF?text=Renovasi+1" alt="Renovasi 1" /></div>
-                <div class="portfolio-item"><img src="https://placehold.co/600x400/3a3a4e/FFFFFF?text=Bangunan+Baru+1" alt="Bangunan Baru 1" /></div>
-                <div class="portfolio-item"><img src="https://placehold.co/600x400/4a4a5e/FFFFFF?text=Renovasi+2" alt="Renovasi 2" /></div>
-                <div class="portfolio-item"><img src="https://placehold.co/600x400/5a5a6e/FFFFFF?text=Bangunan+Baru+2" alt="Bangunan Baru 2" /></div>
-                <div class="portfolio-item"><img src="https://placehold.co/600x400/6a6a7e/FFFFFF?text=Interior" alt="Interior" /></div>
-                <div class="portfolio-item"><img src="https://placehold.co/600x400/7a7a8e/FFFFFF?text=Eksterior" alt="Eksterior" /></div>
+                <div class="portfolio-item reveal"><img src="https://images.unsplash.com/photo-1564013799919-ab600027ffc6?w=600&q=80" alt="Rumah minimalis 1 lantai" loading="lazy" /></div>
+                <div class="portfolio-item reveal"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?w=600&q=80" alt="Bangunan baru minimalis" loading="lazy" /></div>
+                <div class="portfolio-item reveal"><img src="https://images.unsplash.com/photo-1600573472550-8090b5e0745e?w=600&q=80" alt="Renovasi interior" loading="lazy" /></div>
+                <div class="portfolio-item reveal"><img src="https://images.unsplash.com/photo-1600585153490-76fb20a32601?w=600&q=80" alt="Eksterior rumah modern" loading="lazy" /></div>
+                <div class="portfolio-item reveal"><img src="https://images.unsplash.com/photo-1600596542815-ffad4c1539a9?w=600&q=80" alt="Rumah minimalis modern" loading="lazy" /></div>
             </div>
         </div>
     </section>
 
-    <!-- ===== TESTIMONI ===== -->
     <section class="testimoni" id="testimoni">
         <div class="container">
-            <div class="section-title">
+            <div class="section-title reveal">
                 <h2>Testimoni <span>Pelanggan</span></h2>
                 <p>Apa kata mereka yang sudah percaya dengan kulidotcom</p>
             </div>
             <div class="testimoni-grid">
-                <div class="testimoni-card">
+                <div class="testimoni-card reveal">
                     <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
                     <blockquote>“Renovasi rumah selesai tepat waktu, hasilnya rapi banget. Tim kulidotcom sangat jujur dan transparan.”</blockquote>
                     <div class="name">Budi S.</div>
                     <div class="location">Cikarang</div>
                 </div>
-                <div class="testimoni-card">
+                <div class="testimoni-card reveal">
                     <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
                     <blockquote>“Dari konsultasi sampai serah terima, semua jelas dan sesuai kontrak. Harga bersahabat, kualitas oke.”</blockquote>
                     <div class="name">Rina M.</div>
                     <div class="location">Bekasi</div>
                 </div>
-                <div class="testimoni-card">
+                <div class="testimoni-card reveal">
                     <div class="stars"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
                     <blockquote>“Bangun rumah baru dari nol, diawasi langsung Pak Efendi. Sangat amanah dan komunikatif.”</blockquote>
                     <div class="name">Andi P.</div>
@@ -940,110 +1112,130 @@
         </div>
     </section>
 
-    <!-- ===== LOKASI ===== -->
     <section class="lokasi" id="lokasi">
         <div class="container">
-            <div class="section-title">
+            <div class="section-title reveal">
                 <h2>Lokasi <span>Kami</span></h2>
                 <p>Kunjungi kantor kami untuk konsultasi langsung</p>
             </div>
-            <div class="lokasi-map">
-                <iframe
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.111111111111!2d107.123456!3d-6.345678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMjAnNDQuNCJTIDEwN8KwMDcnMjIuNyJF!5e0!3m2!1sid!2sid!4v1700000000000"
-                allowfullscreen=""
-                loading="lazy"
-                referrerpolicy="no-referrer-when-downgrade"
-                title="Lokasi kulidotcom"
-            ></iframe>
-        </div>
-        <div class="lokasi-alamat">
-            <p><i class="fas fa-map-pin"></i> Perumahan Cikarang Utama Residence 2, Blok E4 No.4, Kabupaten Bekasi</p>
-            <a href="https://maps.app.goo.gl/kVQekZXCY85aTwXd6" target="_blank" rel="noopener" class="btn-maps">
-                <i class="fas fa-directions"></i> Dapatkan Arah
-            </a>
-        </div>
-    </div>
-</section>
-
-<!-- ===== CTA AKHIR ===== -->
-<section class="cta-akhir" id="kontak">
-    <div class="container">
-        <h2>Siap Renovasi atau Bangun Rumah Impian Anda?</h2>
-        <p>Konsultasikan kebutuhan Anda dengan Efendi (Bulbul) secara gratis. Kami siap membantu mewujudkan rumah impian Anda.</p>
-        <a href="https://wa.me/6281617587830?text=Halo%20Pak%20Efendi,%20saya%20mau%20konsultasi%20renovasi/bangun%20rumah" target="_blank" rel="noopener" class="btn-primary">
-            <i class="fab fa-whatsapp"></i> Chat Efendi (Bulbul) Sekarang
-        </a>
-    </div>
-</section>
-
-<!-- ===== FOOTER ===== -->
-<footer>
-    <div class="footer-wrap">
-        <div class="footer-brand">
-            <div class="logo">
-                <i class="fas fa-hammer"></i>
-                kuli<span>dot</span>com
+            <div class="lokasi-map reveal">
+                <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3966.111111111111!2d107.123456!3d-6.345678!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zNsKwMjAnNDQuNCJTIDEwN8KwMDcnMjIuNyJF!5e0!3m2!1sid!2sid!4v1700000000000" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" title="Lokasi kulidotcom"></iframe>
             </div>
-            <div class="motto-small">Amanah, Jelas, dan Terpercaya</div>
+            <div class="lokasi-alamat reveal">
+                <p><i class="fas fa-map-pin"></i> Perumahan Cikarang Utama Residence 2, Blok E4 No.4, Kabupaten Bekasi</p>
+                <a href="https://maps.app.goo.gl/kVQekZXCY85aTwXd6" target="_blank" rel="noopener noreferrer" class="btn-maps">
+                    <i class="fas fa-directions"></i> Dapatkan Arah
+                </a>
+            </div>
         </div>
-        <div class="footer-contact">
-            <p><i class="fas fa-phone"></i> 0816 1758 7830 (Efendi / Bulbul)</p>
-            <p><i class="fas fa-map-marker-alt"></i> Cikarang Utama Residence 2, Blok E4 No.4</p>
+    </section>
+
+    <section class="cta-akhir" id="kontak">
+        <div class="container">
+            <h2 class="reveal">Siap Renovasi atau Bangun Rumah Impian Anda?</h2>
+            <p class="reveal">Konsultasikan kebutuhan Anda dengan Efendi (Bulbul) secara gratis. Kami siap membantu mewujudkan rumah impian Anda.</p>
+            <div class="reveal">
+                <a href="https://wa.me/6281617587830?text=Halo%20Pak%20Efendi,%20saya%20mau%20konsultasi%20renovasi/bangun%20rumah" target="_blank" rel="noopener noreferrer" class="btn-primary">
+                    <i class="fab fa-whatsapp"></i> Chat Efendi (Bulbul) Sekarang
+                </a>
+            </div>
         </div>
-        <div class="footer-social">
-            <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
-            <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
-            <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-            <a href="#" aria-label="TikTok"><i class="fab fa-tiktok"></i></a>
+    </section>
+
+    <footer>
+        <div class="footer-wrap">
+            <div class="footer-brand">
+                <div class="logo"><i class="fas fa-hammer"></i> kuli<span>dot</span>com</div>
+                <div class="motto-small">Amanah, Jelas, dan Terpercaya</div>
+            </div>
+            <div class="footer-contact">
+                <p><i class="fas fa-phone"></i> 0816 1758 7830 (Efendi / Bulbul)</p>
+                <p><i class="fas fa-map-marker-alt"></i> Cikarang Utama Residence 2, Blok E4 No.4</p>
+            </div>
+            <div class="footer-social">
+                <a href="https://www.tiktok.com/@bullbull.effendy?_r=1&_t=ZS-97xjJ6zpmN6" target="_blank" rel="noopener noreferrer" aria-label="TikTok kulidotcom" title="TikTok @bullbull.effendy">
+                    <i class="fab fa-tiktok"></i>
+                </a>
+                <a href="#" aria-label="Facebook" title="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="#" aria-label="Instagram" title="Instagram"><i class="fab fa-instagram"></i></a>
+                <a href="#" aria-label="YouTube" title="YouTube"><i class="fab fa-youtube"></i></a>
+            </div>
         </div>
-    </div>
-    <div class="footer-bottom">
-        &copy; 2026 kulidotcom. All rights reserved.
-    </div>
-</footer>
+        <div class="footer-bottom">
+            &copy; 2026 kulidotcom. All rights reserved.
+        </div>
+    </footer>
 
-<!-- ===== SCRIPT ===== -->
-<script>
-    // Hamburger toggle
-    const hamburger = document.getElementById('hamburger');
-    const navLinks = document.getElementById('navLinks');
-
-    hamburger.addEventListener('click', function() {
-        this.classList.toggle('active');
-        navLinks.classList.toggle('open');
-    });
-
-    // Close nav on link click (mobile)
-    document.querySelectorAll('.nav-links a').forEach(link => {
-        link.addEventListener('click', () => {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('open');
-        });
-    });
-
-    // Smooth scroll for "Lihat Lokasi Kami" button (already using #lokasi)
-    // Header shrink on scroll (optional)
-    window.addEventListener('scroll', function() {
+    <script>
+        const hamburger = document.getElementById('hamburger');
+        const navLinks = document.getElementById('navLinks');
         const header = document.getElementById('header');
-        if (window.scrollY > 40) {
-            header.style.boxShadow = '0 2px 20px rgba(0,0,0,0.08)';
-        } else {
-            header.style.boxShadow = '0 1px 12px rgba(0,0,0,0.06)';
-        }
-    });
 
-    // Close nav on outside click (optional)
-    document.addEventListener('click', function(e) {
-        if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
-            hamburger.classList.remove('active');
-            navLinks.classList.remove('open');
-        }
-    });
+        hamburger.addEventListener('click', function() {
+            const isActive = this.classList.toggle('active');
+            navLinks.classList.toggle('open');
+            this.setAttribute('aria-expanded', isActive);
+            document.body.style.overflow = isActive ? 'hidden' : '';
+        });
 
-    // Replace placeholder image with a more relevant one if needed,
-    // but we keep the placeholder as requested.
-    console.log('kulidotcom landing page loaded.');
-</script>
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            });
+        });
 
+        window.addEventListener('scroll', () => {
+            header.classList.toggle('scrolled', window.scrollY > 40);
+        });
+
+        document.addEventListener('click', (e) => {
+            if (!hamburger.contains(e.target) && !navLinks.contains(e.target)) {
+                if (navLinks.classList.contains('open')) {
+                    hamburger.classList.remove('active');
+                    navLinks.classList.remove('open');
+                    hamburger.setAttribute('aria-expanded', 'false');
+                    document.body.style.overflow = '';
+                }
+            }
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+                hamburger.classList.remove('active');
+                navLinks.classList.remove('open');
+                hamburger.setAttribute('aria-expanded', 'false');
+                document.body.style.overflow = '';
+            }
+        });
+
+        // Scroll reveal
+        const revealEls = document.querySelectorAll('.reveal');
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach((entry, i) => {
+                if (entry.isIntersecting) {
+                    setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.15, rootMargin: '0px 0px -40px 0px' });
+        revealEls.forEach(el => observer.observe(el));
+
+        // Smooth scroll with offset
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                const target = document.querySelector(href);
+                if (target) {
+                    e.preventDefault();
+                    const top = target.getBoundingClientRect().top + window.pageYOffset - header.offsetHeight - 10;
+                    window.scrollTo({ top, behavior: 'smooth' });
+                }
+            });
+        });
+    </script>
 </body>
 </html>
